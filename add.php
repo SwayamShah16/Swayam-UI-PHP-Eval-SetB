@@ -3,22 +3,25 @@ include 'db.php';
 
 if(!isset($_SESSION["id"])){
     header("Location:login.php");
+    exit();
 }
 
 if($_SERVER["REQUEST_METHOD"]==="POST"){
     $stname = $_POST["stname"];
     $location = $_POST["location"];
     $city = $_POST["city"];
-    $connector =$_POST["connector"];
+    $connector = $_POST["connector"];
     $power = $_POST["power"];
+    $status = $_POST["status"];
     $technician = $_POST["technician"];
     $email = $_POST["email"];
-    $insp_time = $_POST["insp"];
+    $insp_date = $_POST["insp"];
     
-    $sql = $conn -> prepare("insert into charge_station(stname,location,city,connector_type,power,status,technician,techemail,inspection_date) values(?,?,?,?,?,?,?,?,?);");
-    $sql -> bind_param("ssssisssi",$stname,$location,$city,$connector,$power,$technician,$email,$insp_time);
+    $sql = $conn -> prepare("insert into charging_stations(stname,location,city,connector_type,power,status,technician,techemail,inspection_date) values(?,?,?,?,?,?,?,?,?);");
+    $sql -> bind_param("ssssissss",$stname,$location,$city,$connector,$power,$status,$technician,$email,$insp_date);
     if($sql -> execute()){
         header("Location:home.php");
+        exit();
     }
 }
 ?>
@@ -26,7 +29,7 @@ if($_SERVER["REQUEST_METHOD"]==="POST"){
 <!doctype html>
 <html lang="en" data-bs-theme="light">
     <head>
-        <title>Title</title>
+        <title>Add Charging Station | ChargePoint</title>
         <!-- Required meta tags -->
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -48,116 +51,107 @@ if($_SERVER["REQUEST_METHOD"]==="POST"){
             <div
                 class="container col-8 my-3 p-2 bordered shadow rounded"
             >
+                <h4 class="mb-3">Add Charging Station</h4>
                 <form action="" method="post">
                     <div class="mb-3">
-                        <label for="" class="form-label">Station Name</label>
+                        <label for="stname" class="form-label">Station Name</label>
                         <input
                             type="text"
                             class="form-control"
                             name="stname"
-                            id=""
-                            aria-describedby="helpId"
-                            placeholder=""
+                            id="stname"
+                            required
                         />
                     </div>
                     <div class="mb-3">
-                        <label for="" class="form-label">Location</label>
+                        <label for="location" class="form-label">Station Location</label>
                         <input
                             type="text"
                             class="form-control"
                             name="location"
-                            id=""
-                            aria-describedby="helpId"
-                            placeholder=""
+                            id="location"
+                            required
                         />
                     </div>
                     <div class="mb-3">
-                        <label for="" class="form-label">City</label>
+                        <label for="city" class="form-label">City</label>
                         <input
                             type="text"
                             class="form-control"
                             name="city"
-                            id=""
-                            aria-describedby="helpId"
-                            placeholder=""
+                            id="city"
+                            required
                         />
                     </div>
                     <div class="mb-3">
-                        <label for="" class="form-label">connector type</label>
+                        <label for="connector" class="form-label">Connector Type</label>
                         <input
                             type="text"
                             class="form-control"
                             name="connector"
-                            id=""
-                            aria-describedby="helpId"
-                            placeholder=""
+                            id="connector"
+                            required
                         />
                     </div>
                     <div class="mb-3">
-                        <label for="" class="form-label">Power</label>
+                        <label for="power" class="form-label">Charging Power (kW)</label>
                         <input
                             type="number"
                             class="form-control"
                             name="power"
-                            id=""
-                            aria-describedby="helpId"
-                            placeholder=""
+                            id="power"
+                            required
                         />
                     </div>
                     <div class="mb-3">
-                        <label for="" class="form-label">Status</label>
+                        <label for="status" class="form-label">Station Status</label>
                         <input
                             type="text"
                             class="form-control"
                             name="status"
-                            id=""
-                            aria-describedby="helpId"
-                            placeholder=""
+                            id="status"
+                            required
                         />
                     </div>
                     <div class="mb-3">
-                        <label for="" class="form-label">Technician Name</label>
+                        <label for="technician" class="form-label">Technician Name</label>
                         <input
                             type="text"
                             class="form-control"
                             name="technician"
-                            id=""
-                            aria-describedby="helpId"
-                            placeholder=""
+                            id="technician"
+                            required
                         />
                     </div>
                     <div class="mb-3">
-                        <label for="" class="form-label">Technician Email</label>
+                        <label for="email" class="form-label">Technician Email</label>
                         <input
                             type="email"
                             class="form-control"
                             name="email"
-                            id=""
-                            aria-describedby="helpId"
-                            placeholder=""
+                            id="email"
+                            required
                         />
                     </div>
                     <div class="mb-3">
-                        <label for="" class="form-label">Inspection Time</label>
+                        <label for="insp" class="form-label">Last Inspection Date</label>
                         <input
-                            type="number"
+                            type="date"
                             class="form-control"
                             name="insp"
-                            id=""
-                            aria-describedby="helpId"
-                            placeholder=""
+                            id="insp"
+                            required
                         />
                     </div>
                     <button
                         type="submit"
                         class="btn btn-primary"
                     >
-                        Add Product
+                        Add Station
                     </button>
-                    
+                    <a href="home.php" class="btn btn-secondary">Cancel</a>
                 </form>
             </div>
-            
         </main>
         <footer>
             <!-- place footer here -->
