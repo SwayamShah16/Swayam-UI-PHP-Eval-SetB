@@ -6,12 +6,12 @@ if(!isset($_SESSION["id"])){
     exit();
 }
 
-if(!isset($_GET["id"])){
+if(!isset($_GET["stname"])){
     header("Location:home.php");
     exit();
 }
 
-$sid = $_GET["id"];
+$old_stname = $_GET["stname"];   // name of the station being edited (before any change)
 
 if($_SERVER["REQUEST_METHOD"]==="POST"){
     $stname = $_POST["stname"];
@@ -22,18 +22,18 @@ if($_SERVER["REQUEST_METHOD"]==="POST"){
     $status = $_POST["status"];
     $technician = $_POST["technician"];
     $techemail = $_POST["techemail"];
-    $inspection_date = $_POST["inspection_date"];
+    $inspection_date = strtotime($_POST["inspection_date"]);   // INT column -> timestamp
 
-    $sql = $conn -> prepare("update charging_stations set stname=?, location=?, city=?, connector_type=?, power=?, status=?, technician=?, techemail=?, inspection_date=? where sid=?");
-    $sql -> bind_param("ssssissssi",$stname,$location,$city,$connector_type,$power,$status,$technician,$techemail,$inspection_date,$sid);
+    $sql = $conn -> prepare("update charge_station set stname=?, location=?, city=?, connector_type=?, power=?, status=?, technician=?, techemail=?, inspection_date=? where stname=? and tid=? limit 1");
+    $sql -> bind_param("ssssisssisi",$stname,$location,$city,$connector_type,$power,$status,$technician,$techemail,$inspection_date,$old_stname,$_SESSION["id"]);
     if($sql -> execute()){
         header("Location:home.php");
         exit();
     }
 }
 
-$sql = $conn -> prepare("select * from charging_stations where sid=?;");
-$sql -> bind_param("i",$sid);
+$sql = $conn -> prepare("select * from charge_station where stname=? and tid=? limit 1;");
+$sql -> bind_param("si",$old_stname,$_SESSION["id"]);
 $sql -> execute();
 $row = $sql -> get_result() -> fetch_assoc();
 
@@ -166,7 +166,7 @@ if(!$row){
                             name="inspection_date"
                             id="inspection_date"
                             required
-                            value="<?= htmlspecialchars($row["inspection_date"]) ?>"
+                            value="<?= $row["inspection_date"] ? date("Y-m-d",$row["inspection_date"]) : "" ?>"
                         />
                     </div>
                     <button

@@ -227,24 +227,17 @@ if(!isset($_SESSION["id"])){
                             <td><?=$row["status"]?></td>
                             <td><?=$row["technician"]?></td>
                             <td><?=$row["techemail"]?></td>
-                            <td><?=$row["inspection_date"]?></td>
-                            <td><a
-                                name=""
-                                id=""
-                                class="btn btn-warning"
-                                href="update.php?stname=<?=$row["stname"]?>"
-                                role="button"
-                                >update</a
-                            >
+                            <td><?= $row["inspection_date"] ? date("Ymd",$row["inspection_date"]) : "" ?></td>
+                            <td>
+                                <a class="btn btn-warning btn-sm"
+                                href="update.php?stname=<?=urlencode($row["stname"])?>"
+                                role="button">Update</a>
                             </td>
-                            <td><a
-                                name=""
-                                id=""
-                                class="btn btn-danger"
-                                href="delete.php?stname=<?=$row["stname"]?>"
+                            <td>
+                                <a class="btn btn-danger btn-sm"
+                                href="delete.php?stname=<?=urlencode($row["stname"])?>"
                                 role="button"
-                                >Delete</a
-                            >
+                                onclick="return confirm('Delete this station?')">Delete</a>
                             </td>
                         </tr>
                     </tbody>

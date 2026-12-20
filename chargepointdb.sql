@@ -13,3 +13,5 @@ alter table user add id int primary key auto_increment;
 
 alter table charge_station add tid int;
 alter table charge_station add constraint foreign key fk (tid) references user(id);
+
+alter table charge_station add sid int primary key auto_increment;
