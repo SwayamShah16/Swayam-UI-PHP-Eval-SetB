@@ -5,8 +5,8 @@ require "vendor/autoload.php";
 $result = $conn -> query("select * from charge_station;");
 
 $pdf = new TCPDF();
-$pdf = AddPage();
-$pdf = setFont("times","I","12");
+$pdf->AddPage();
+$pdf->SetFont("times", "I", 12);
 
 $html = "<table>
 <tr>
@@ -33,6 +33,6 @@ while($row = $result -> fetch_assoc()){
 
 $html .= "</table>";
 
-$pdf -> writeHtml($html,true,false.true,false,"");
-$pdf -> Output("Stations.pdf","D");
+$pdf->writeHTML($html, true, false, true, false, "");
+$pdf->Output("Stations.pdf", "D");
 ?>

@@ -15,10 +15,11 @@ if($_SERVER["REQUEST_METHOD"]==="POST"){
     $status = $_POST["status"];
     $technician = $_POST["technician"];
     $email = $_POST["email"];
-    $insp_date = $_POST["insp"];
+    $insp_date = strtotime($_POST["insp"]);   // inspection_date column is INT -> store as timestamp
+    $tid = $_SESSION["id"];                   // owner of the station (home.php filters on this)
     
-    $sql = $conn -> prepare("insert into charging_stations(stname,location,city,connector_type,power,status,technician,techemail,inspection_date) values(?,?,?,?,?,?,?,?,?);");
-    $sql -> bind_param("ssssissss",$stname,$location,$city,$connector,$power,$status,$technician,$email,$insp_date);
+    $sql = $conn -> prepare("insert into charge_station(stname,location,city,connector_type,power,status,technician,techemail,inspection_date,tid) values(?,?,?,?,?,?,?,?,?,?);");
+    $sql -> bind_param("ssssisssii",$stname,$location,$city,$connector,$power,$status,$technician,$email,$insp_date,$tid);
     if($sql -> execute()){
         header("Location:home.php");
         exit();
