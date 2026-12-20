@@ -1,0 +1,4 @@
+"Station Name,Location,City,Connector Type,Power,Status,Technician,Technician Email,Inspection Date"
+Bhayandar,Maharashtra,Thane,EV,35,Available,Mangesh,mangesh@gmail.com,1797721200,1
+Malad,Maharashtra,Mumbai,EV,50,Available,Mandip,mandip@gmail.com,1795129200,1
+Bhayandar,Maharashtra,Mumbai,Petrol,0,Available,Aryan,aryan@gmail.com,1792706400,1
