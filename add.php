@@ -137,7 +137,7 @@ if($_SERVER["REQUEST_METHOD"]==="POST"){
                     <div class="mb-3">
                         <label for="insp" class="form-label">Last Inspection Date</label>
                         <input
-                            type="date"
+                            type="number"
                             class="form-control"
                             name="insp"
                             id="insp"
